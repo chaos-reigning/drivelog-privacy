@@ -68,7 +68,7 @@
     <div class="logo">DRIVE<span>LOG</span></div>
 
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: May 10, 2026</p>
+    <p class="updated">Last updated: December 23, 2026</p>
 
     <p>
       DriveLog is a drive tracking app that records GPS data to calculate your speed, distance,
@@ -85,16 +85,21 @@
       <li>GPS accuracy estimates (when reported by the device)</li>
     </ul>
     <p>
-      This data is collected only when you tap <strong>Start Drive</strong> and stops
-      the moment you tap <strong>Finish</strong>. No data is collected at any other time.
+      Collection starts when you tap <strong>Start Drive</strong> and stops when you tap
+      <strong>Finish</strong>. Nothing is collected while a drive is paused or at any other time.
     </p>
 
     <h2>How your data is stored</h2>
     <p>
-      All trip data — your routes, speeds, and recorded drives — is stored
-      <strong>exclusively on your device</strong> in a local SQLite database. Your drives
-      are never uploaded to any server, cloud service, or database operated by us.
-      We do not sync your trips across devices and we do not have a server that holds your data.
+      Your drives — routes, speeds, names and statistics — are stored
+      <strong>on your device</strong> in a local database. We have no server that holds your
+      drives, we do not sync them across devices, and we cannot see them.
+    </p>
+    <p>
+      If Android's own backup is turned on in your phone's settings, Android may include
+      DriveLog's data, <strong>including your drives</strong>, in the backup it keeps in your
+      Google account. That backup is run by Google, not by us, and we have no access to it.
+      You can turn it off in your phone's settings.
     </p>
 
     <h2>How your data is used</h2>
@@ -102,25 +107,43 @@
     <ul>
       <li>Calculate trip statistics (top speed, average speed, distance, duration, best 0–60 / 60–130 mph timings)</li>
       <li>Draw your route on the in-app map</li>
+      <li>Add up your monthly and yearly totals, on your device</li>
       <li>Generate shareable trip cards at your request</li>
       <li>Export trip routes as GPX or KML files at your request</li>
     </ul>
     <p>We do not use your data for advertising, analytics, or any other purpose.</p>
 
-    <h2>Data sharing</h2>
+    <h2>When data leaves your device</h2>
     <p>
-      We do not sell, share, rent, or transmit your personal data to any third party.
-      The only exception is if you choose to use the share, save-to-gallery, or export features —
-      in which case <em>you</em> are sharing the content — we have no involvement in or access
-      to that action.
+      We do not sell or rent your personal data, and we never receive your drives ourselves.
+      Location data from your drives leaves your device only in these cases:
     </p>
+    <ul>
+      <li><strong>Maps.</strong> Showing a drive on the map tells Google which area it covers. If
+        you have Pro, points from your route are also sent to Google to draw the map on share
+        cards. See Google Maps below.</li>
+      <li><strong>When you share, save or export.</strong> The card, recap or route file goes
+        where you choose to send it. Route files contain your exact route.</li>
+      <li><strong>Android's backup,</strong> if it is turned on. See above.</li>
+    </ul>
 
     <h2>Third-party services</h2>
     <p>
-      DriveLog uses the <strong>Google Maps API</strong> to display route maps on share cards
-      (Pro feature). When this feature is used, sampled GPS coordinates from your trip are sent
-      to Google's servers to render a static map image. The rendered image is cached on your
-      device so the request is made at most once per trip. This is governed by
+      DriveLog uses <strong>Google Maps</strong> in two places:
+    </p>
+    <ul>
+      <li><strong>The map on a drive's page (all users).</strong> Your route is drawn on your
+        device. To load the map behind it, Google receives which area is being shown, along with
+        technical information such as your IP address.</li>
+      <li><strong>The map on share cards (Pro only).</strong> When you open a drive, up to about
+        60 points from its route, including where it started and ended, are sent to Google, which
+        returns a map image. The image is kept on your device, so this normally happens once per
+        drive. From version 1.0.25 you can turn on <strong>Hide start &amp; end on map</strong>
+        in Settings. From then on, points within 200 metres of where a drive started or ended
+        are not sent for that map.</li>
+    </ul>
+    <p>
+      Both are governed by
       <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>.
     </p>
     <p>
@@ -132,17 +155,19 @@
       <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>.
     </p>
     <p>
-      DriveLog uses <strong>Sentry</strong> to capture crash reports when something goes wrong
-      inside the app. A crash report contains the error message, stack trace, app version, and
-      a randomly generated device identifier — it does <em>not</em> contain your GPS coordinates,
-      routes, trip names, or any other trip data. IP addresses, headers, and cookies are not
-      sent to Sentry. This is governed by
+      DriveLog uses <strong>Sentry</strong> to tell us when something goes wrong inside the app.
+      A report contains the error message, stack trace, app version, a randomly generated
+      identifier, and technical details about your phone, such as its model, Android version,
+      language, time zone, battery level, free storage and connection type. Sentry also receives
+      a signal when the app is opened and closed, so we can tell how often it crashes. Reports do
+      <em>not</em> contain your GPS coordinates, routes, trip names, or any other trip data, and we
+      have set Sentry not to record your IP address. This is governed by
       <a href="https://sentry.io/privacy/" target="_blank">Sentry's Privacy Policy</a>.
     </p>
     <p>
-      DriveLog checks for <strong>over-the-air app updates</strong> via Expo's update service
-      on app launch. The check transmits only your installed app version and runtime version to
-      the update server; no personal data is sent. This is governed by
+      DriveLog checks for <strong>app updates</strong> through Expo's update service when it opens.
+      The check sends your app version, which update you have, and a randomly generated installation
+      identifier. It sends nothing about you or your drives. This is governed by
       <a href="https://expo.dev/privacy" target="_blank">Expo's Privacy Policy</a>.
     </p>
     <p>
@@ -151,19 +176,20 @@
 
     <h2>Background location</h2>
     <p>
-      DriveLog requests background location permission so that GPS tracking continues accurately
-      if your screen turns off during a drive. This permission is used solely for active
-      recording sessions and for no other purpose. A persistent foreground-service notification
-      is shown while a recording is in progress so you always know when location is being collected.
+      DriveLog collects location data to keep recording your drive even when the app is closed or
+      not in use, for example with your screen off. Background location permission is optional and
+      is used only while you are recording a drive. If you allow notifications, one is shown while
+      a recording is in progress so you know when location is being collected.
     </p>
 
     <h2>Data retention &amp; deletion</h2>
     <p>
       Your trip data is stored on your device for as long as you choose to keep it.
       You can delete individual trips at any time from within the app by long-pressing a trip
-      and selecting <strong>Delete</strong>. Uninstalling the app removes all data permanently,
-      including your Pro entitlement flag (the entitlement itself can be restored from Google Play
-      via the Restore Purchases option).
+      and selecting <strong>Delete</strong>. Uninstalling the app removes its data from
+      your phone. If Android's backup is turned on, a copy may remain in your Google account, and
+      Android may bring it back if you reinstall DriveLog. To remove that copy, delete the backup in
+      your Google account. A Pro purchase can be restored from Google Play at any time.
     </p>
 
     <h2>Children's privacy</h2>

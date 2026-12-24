@@ -68,7 +68,7 @@
     <div class="logo">DRIVE<span>LOG</span></div>
 
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 23, 2026</p>
+    <p class="updated">Last updated: December 24, 2026</p>
 
     <p>
       DriveLog is a drive tracking app that records GPS data to calculate your speed, distance,
@@ -108,7 +108,7 @@
       <li>Calculate trip statistics (top speed, average speed, distance, duration, best 0–60 / 60–130 mph timings)</li>
       <li>Draw your route on the in-app map</li>
       <li>Add up your monthly and yearly totals, on your device</li>
-      <li>Generate shareable trip cards at your request</li>
+      <li>Make shareable trip cards and replay videos at your request, on your device</li>
       <li>Export trip routes as GPX or KML files at your request</li>
     </ul>
     <p>We do not use your data for advertising, analytics, or any other purpose.</p>
@@ -119,11 +119,12 @@
       Location data from your drives leaves your device only in these cases:
     </p>
     <ul>
-      <li><strong>Maps.</strong> Showing a drive on the map tells Google which area it covers. If
-        you have Pro, points from your route are also sent to Google to draw the map on share
-        cards. See Google Maps below.</li>
-      <li><strong>When you share, save or export.</strong> The card, recap or route file goes
-        where you choose to send it. Route files contain your exact route.</li>
+      <li><strong>Maps.</strong> Showing a drive on a map tells Google which area it covers.
+        Versions before 1.0.25 also send points from your route if you have Pro. See Google Maps
+        below.</li>
+      <li><strong>When you share, save or export.</strong> The card, video, recap or route file
+        goes where you choose to send it. Cards and videos can show the shape of your route, and
+        route files contain your exact route.</li>
       <li><strong>Android's backup,</strong> if it is turned on. See above.</li>
     </ul>
 
@@ -135,12 +136,13 @@
       <li><strong>The map on a drive's page (all users).</strong> Your route is drawn on your
         device. To load the map behind it, Google receives which area is being shown, along with
         technical information such as your IP address.</li>
-      <li><strong>The map on share cards (Pro only).</strong> When you open a drive, up to about
-        60 points from its route, including where it started and ended, are sent to Google, which
-        returns a map image. The image is kept on your device, so this normally happens once per
-        drive. From version 1.0.25 you can turn on <strong>Hide start &amp; end on map</strong>
-        in Settings. From then on, points within 200 metres of where a drive started or ended
-        are not sent for that map.</li>
+      <li><strong>The map on share cards and card videos (Pro only).</strong> Google returns a
+        picture of the streets, and DriveLog draws your route on it on your device. Google receives
+        which area is being shown, along with technical information such as your IP address, but
+        not your route. The picture is kept on your device, so it is not normally requested again.
+        <br>Versions before 1.0.25 work differently: when you open a drive, up to about 60 points
+        from its route, including where it started and ended, are sent to Google to draw the
+        line. Updating the app stops this.</li>
     </ul>
     <p>
       Both are governed by
@@ -161,7 +163,8 @@
       language, time zone, battery level, free storage and connection type. Sentry also receives
       a signal when the app is opened and closed, so we can tell how often it crashes. Reports do
       <em>not</em> contain your GPS coordinates, routes, trip names, or any other trip data, and we
-      have set Sentry not to record your IP address. This is governed by
+      have set Sentry not to record your IP address. Sentry does record which country a report
+      came from. This is governed by
       <a href="https://sentry.io/privacy/" target="_blank">Sentry's Privacy Policy</a>.
     </p>
     <p>
